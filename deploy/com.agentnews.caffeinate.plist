@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.agentnews.caffeinate</string>
+
+    <!--
+      -i 阻止系统因为空闲而自动睡眠
+      -s 阻止系统睡眠（仅在插着电源时生效，用电池时该参数自动失效不会报错）
+      -m 阻止硬盘空闲睡眠
+      注意：这几个参数都只能防"空闲睡眠"，无法阻止合盖触发的睡眠（clamshell sleep）。
+      如果需要合盖也不睡，要么外接显示器（Apple 官方支持的合盖模式），
+      要么额外执行 `sudo pmset -a disablesleep 1`（会有耗电/发热风险，见 README 说明）。
+    -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/caffeinate</string>
+        <string>-i</string>
+        <string>-s</string>
+        <string>-m</string>
+    </array>
+
+    <!-- 登录后自动启动 -->
+    <key>RunAtLoad</key>
+    <true/>
+
+    <!-- 万一被杀掉也自动重启，保证一直持有"不睡眠"的电源声明 -->
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/tmp/agentnews.caffeinate.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/tmp/agentnews.caffeinate.err.log</string>
+
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+</dict>
+</plist>

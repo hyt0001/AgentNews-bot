@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.agentnews.bot</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/evahuang/AgentNews/.venv/bin/python</string>
+        <string>-m</string>
+        <string>app.main</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/evahuang/AgentNews</string>
+
+    <!-- 开机/登录后自动启动 -->
+    <key>RunAtLoad</key>
+    <true/>
+
+    <!-- 进程异常退出时自动重启（比如网络抖动导致长连接断开） -->
+    <key>KeepAlive</key>
+    <dict>
+        <key>SuccessfulExit</key>
+        <false/>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>/Users/evahuang/AgentNews/data/agentnews.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/evahuang/AgentNews/data/agentnews.err.log</string>
+
+    <!-- 避免频繁崩溃时疯狂重启拉爆 DeepSeek/飞书 API 配额 -->
+    <key>ThrottleInterval</key>
+    <integer>15</integer>
+</dict>
+</plist>

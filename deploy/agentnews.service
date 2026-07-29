@@ -1,0 +1,16 @@
+[Unit]
+Description=AgentNews - AI news feishu bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# 按实际部署路径修改下面两行
+WorkingDirectory=/opt/agentnews
+ExecStart=/opt/agentnews/.venv/bin/python -m app.main
+Restart=always
+RestartSec=5
+EnvironmentFile=/opt/agentnews/.env
+
+[Install]
+WantedBy=multi-user.target
